@@ -1,0 +1,18 @@
+<ActionBar title="Editar nombre">
+    <NatigationButton text="Atrás"></NatigationButton>
+</ActionBar>
+
+<StackLayout class="p-20">
+    <Label text="Tu nnombre de usuario"></Label>
+    <TextField
+        hint="Escribe tu nombre"
+        [(ngModel)]="nombre"
+        class="input input-border">
+    </TextField>
+    <Button
+        text="Guardar"
+        class="btn btn-primary m-t-20"
+        [isEnable]="nombreValido"
+        (tap)="guardar()">
+    </Button>
+</StackLayout>

@@ -6,8 +6,10 @@ import {
   RadSideDrawer,
   SlideInOnTopTransition,
 } from 'nativescript-ui-sidedrawer'
+import { Observable } from "rxjs";
 import { filter } from 'rxjs/operators'
 import { Application } from '@nativescript/core'
+import { UsuarioService } from "./usuario.service";
 
 @Component({
   standalone: false,
@@ -18,13 +20,19 @@ export class AppComponent implements OnInit {
   private _activatedUrl: string
   private _sideDrawerTransition: DrawerTransitionBase
 
-  constructor(private router: Router, private routerExtensions: RouterExtensions) {
-    // Use the component constructor to inject services.
+  nombreUsuario$: Observable<string>
+
+  constructor(
+    private router: Router, 
+    private routerExtensions: RouterExtensions,
+    private usuarioService: UsuarioService,
+  ){
   }
 
   ngOnInit(): void {
     this._activatedUrl = '/home'
     this._sideDrawerTransition = new SlideInOnTopTransition()
+    this.nombreUsuario$ = this.usuarioService.nombre$
 
     this.router.events
       .pipe(filter((event: any) => event instanceof NavigationEnd))
