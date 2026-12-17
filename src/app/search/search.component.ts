@@ -1,19 +1,45 @@
-import { Component, OnInit } from '@angular/core'
+import { Component, NgZone, OnInit } from '@angular/core'
+import { Application } from "@nativescript/core"
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
-import { Application } from '@nativescript/core'
+import { Noticia, NoticiasService } from '../noticias.service'
 
 @Component({
-  standalone: false,
   selector: 'Search',
   templateUrl: './search.component.html',
+  standalone: false,
 })
 export class SearchComponent implements OnInit {
-  constructor() {
-    // Use the component constructor to inject providers.
-  }
+  textoBusqueda: string = ''
+  resultados: Noticia[] = []
+  mensaje: string = ''
+
+  constructor(
+    private noticiasService: NoticiasService,
+    private zone: NgZone,
+  ) {}
 
   ngOnInit(): void {
-    // Init your component properties here.
+    this.buscar()
+  }
+
+  buscar(): void {
+    this.mensaje = 'Buscando...'
+
+    this.noticiasService
+      .buscar(this.textoBusqueda.trim())
+      .then((noticias) => {
+        this.zone.run(() => {
+          this.resultados = noticias
+          this.mensaje = noticias.length === 0 ? 'No se encontraron noticias' : ''
+        })
+      })
+      .catch((error) => {
+        console.log('Error al buscar:', error)
+        this.zone.run(() => {
+          this.resultados = []
+          this.mensaje = 'No se pudo conectar con el servidor. Revisa Ngrok y config.ts'
+        })
+      })
   }
 
   onDrawerButtonTap(): void {

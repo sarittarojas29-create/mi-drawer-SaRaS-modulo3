@@ -1,13 +1,40 @@
-<ActionBar class="action-bar">
+<ActionBar>
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Search" colSpan="2"></Label>
-
+    <Label class="action-bar-title" text="Buscar noticias" colSpan="2"></Label>
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf002;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
+<GridLayout rows="auto, auto, *">
+  <GridLayout row="0" columns="*, auto" class="p-10">
+    <TextField
+      col="0"
+      hint="Buscar noticias..."
+      [(ngModel)]="textoBusqueda"
+      returnKeyType="search"
+      (returnPress)="buscar()"
+      class="input input-border">
+    </TextField>
+    <Button col="1" text="Buscar" (tap)="buscar()" class="btn btn-primary"></Button>
+  </GridLayout>
+
+  <Label
+    row="1"
+    *ngIf="mensaje"
+    [text]="mensaje"
+    textWrap="true"
+    class="p-10"
+    color="gray">
+  </Label>
+
+  <ListView row="2" [items]="resultados">
+    <ng-template let-noticia="item">
+      <StackLayout class="p-10">
+        <Label [text]="noticia.titulo" textWrap="true" fontSize="17" fontWeight="bold"></Label>
+        <Label [text]="noticia.categoria" fontSize="13" color="gray"></Label>
+      </StackLayout>
+    </ng-template>
+  </ListView>
 </GridLayout>
+
