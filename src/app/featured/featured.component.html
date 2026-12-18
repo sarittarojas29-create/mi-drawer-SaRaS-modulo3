@@ -1,13 +1,38 @@
-<ActionBar class="action-bar">
+<ActionBar>
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
     <Label class="action-bar-title" text="Featured" colSpan="2"></Label>
-
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf005;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
+<GridLayout rows="auto, *">
+  <Label
+    row="0"
+    *ngIf="(favoritos$ | async)?.length === 0"
+    text="Aún no tienes favoritos. Búscalos en Search y toca la estrella."
+    textWrap="true"
+    class="p-20"
+    color="gray">
+  </Label>
+
+  <ListView row="1" [items]="favoritos$ | async">
+    <ng-template let-noticia="item">
+      <GridLayout columns="*, auto" class="p-10">
+        <StackLayout col="0" verticalAlignment="center">
+          <Label [text]="noticia.titulo" textWrap="true" fontSize="17" fontWeight="bold"></Label>
+          <Label [text]="noticia.categoria" fontSize="13" color="gray"></Label>
+        </StackLayout>
+
+        <Label
+          col="1"
+          text="🗑"
+          fontSize="26"
+          class="p-10"
+          verticalAlignment="center"
+          (tap)="quitar(noticia)">
+        </Label>
+      </GridLayout>
+    </ng-template>
+  </ListView>
 </GridLayout>

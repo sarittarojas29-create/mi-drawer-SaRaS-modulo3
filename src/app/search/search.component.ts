@@ -1,6 +1,8 @@
 import { Component, NgZone, OnInit } from '@angular/core'
 import { Application } from "@nativescript/core"
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
+import { Toasty } from '@triniwiz/nativescript-toasty'
+import { FavoritosService } from '../favoritos.service'
 import { Noticia, NoticiasService } from '../noticias.service'
 
 @Component({
@@ -15,6 +17,7 @@ export class SearchComponent implements OnInit {
 
   constructor(
     private noticiasService: NoticiasService,
+    private favoritosService: FavoritosService,
     private zone: NgZone,
   ) {}
 
@@ -40,6 +43,17 @@ export class SearchComponent implements OnInit {
           this.mensaje = 'No se pudo conectar con el servidor. Revisa Ngrok y config.ts'
         })
       })
+  }
+
+  esFavorito(noticia: Noticia): boolean {
+    return this.favoritosService.esFavorito(noticia.id)
+  }
+
+  alternarFavorito(noticia: Noticia): void {
+    const quedoFavorita = this.favoritosService.alternar(noticia)
+    new Toasty({
+      text: quedoFavorita ? 'Agregada a favoritos' : 'Quitada de favoritos',
+    }).show()
   }
 
   onDrawerButtonTap(): void {

@@ -30,10 +30,21 @@
 
   <ListView row="2" [items]="resultados">
     <ng-template let-noticia="item">
-      <StackLayout class="p-10">
-        <Label [text]="noticia.titulo" textWrap="true" fontSize="17" fontWeight="bold"></Label>
-        <Label [text]="noticia.categoria" fontSize="13" color="gray"></Label>
-      </StackLayout>
+      <GridLayout columns="*, auto" class="p-10">
+        <StackLayout col="0" verticalAlignment="center">
+          <Label [text]="noticia.titulo" textWrap="true" fontSize="17" fontWeight="bold"></Label>
+          <Label [text]="noticia.categoria" fontSize="13" color="gray"></Label>
+        </StackLayout>
+
+        <Label
+          col="1"
+          [text]="esFavorito(noticia) ? '⭐' : '☆'"
+          fontSize="28"
+          class="p-10"
+          verticalAlignment="center"
+          (tap)="alternarFavorito(noticia)">
+        </Label>
+      </GridLayout>
     </ng-template>
   </ListView>
 </GridLayout>

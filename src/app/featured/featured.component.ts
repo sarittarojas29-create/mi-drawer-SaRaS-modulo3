@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core'
-import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
 import { Application } from '@nativescript/core'
+import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
+import { Observable } from 'rxjs'
+import { FavoritosService } from '../favoritos.service'
+import { Noticia } from '../noticias.service' 
+
 
 @Component({
   standalone: false,
@@ -8,12 +12,16 @@ import { Application } from '@nativescript/core'
   templateUrl: './featured.component.html',
 })
 export class FeaturedComponent implements OnInit {
-  constructor() {
-    // Use the component constructor to inject providers.
-  }
+  favoritos$: Observable<Noticia[]>
+
+  constructor(private favoritosService: FavoritosService) {}
 
   ngOnInit(): void {
-    // Init your component properties here.
+    this.favoritos$ = this.favoritosService.favoritos$
+  }
+
+  quitar(noticia: Noticia): void {
+    this.favoritosService.quitar(noticia.id)
   }
 
   onDrawerButtonTap(): void {
