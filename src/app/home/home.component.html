@@ -1,13 +1,41 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Home" colSpan="2"></Label>
+    <Label class="action-bar-title" text="Inicio" colSpan="2"></Label>
 
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf015;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
+<GridLayout rows= "auto, auto, *">
+  <Label 
+    row="0"
+    [text]="'Hola, ' + (nombre$ | async)"
+    fontSize="26"
+    fontWeight="bold"
+    class="p-20">
+  </Label>
+
+  <GridLayout row="1" columns="*, auto" class="p-10">
+    <Label col="0" text="Lecturas recientes" fontSize="18" verticalAlignment="center"></Label>
+    <Button col="1" text="Limpiar" class="btn btn-outline" (tap)="limpiar()"></Button>
+  </GridLayout>
+
+  <Label 
+    row="2"
+    *ngIf="(lecturas$ | async)?.length === 0"
+    text="Todavía no has leído nada. Ve a Favoritos y toca Leer ahora."
+    textWrap="true"
+    class="p-20"
+    color="gray">
+  </Label>
+
+  <ListView row="2" [items]="lecturas$ | async">
+    <ng-template let-noticia="item">
+      <StackLayout class="p-10">
+        <Label [text]="noticia.titulo" textWrap="true" fontSize="17" fontWeight="bold"></Label>
+        <Label [text]="noticia.categoria" fontSize="13" color="gray"></Label>
+      </StackLayout>
+    </ng-template>
+  </ListView>
 </GridLayout>

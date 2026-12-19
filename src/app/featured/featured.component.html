@@ -1,7 +1,7 @@
 <ActionBar>
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Featured" colSpan="2"></Label>
+    <Label class="action-bar-title" text="Favoritos" colSpan="2"></Label>
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
@@ -24,8 +24,17 @@
           <Label [text]="noticia.categoria" fontSize="13" color="gray"></Label>
         </StackLayout>
 
-        <Label
+        <Button 
           col="1"
+          text="Leer ahora"
+          fontSize="13"
+          class="btn btn-primary"
+          verticalAlignment="center"
+          (tap)="leer(noticia)">
+        </Button>
+
+        <Label
+          col="2"
           text="🗑"
           fontSize="26"
           class="p-10"
